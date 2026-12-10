@@ -34,17 +34,28 @@ def wyciagnij_cene(tytul: str) -> str:
     return " • ".join(unikalne[:2])
 
 
+def wyczysc_do_mowy(tekst: str) -> str:
+    tekst = tekst.replace("@radar_okazji_pl", "Radar Okazji PL")
+    tekst = tekst.replace("radar_okazji_pl", "Radar Okazji PL")
+    tekst = tekst.replace("@", " ")
+    tekst = tekst.replace("_", " ")
+    tekst = re.sub(r"\s+", " ", tekst).strip()
+    return tekst
+
+
 def zbuduj_tekst_lektora(tytul: str, cena: str) -> str:
     czysty_tytul = re.sub(r"\s+", " ", tytul).strip()
     if cena != "GORĄCA PROMOCJA":
-        return (
+        tekst_lektora = (
             f"Uwaga, ciekawa okazja! {czysty_tytul}. "
-            f"Widać tu {cena}. Szczegóły i link wrzuciłem na kanał {CHANNEL_HANDLE}."
+            f"Widać tu {cena}. Szczegóły i link wrzuciłem na kanał Radar Okazji PL."
         )
-    return (
-        f"Uwaga, ciekawa okazja! {czysty_tytul}. "
-        f"Szczegóły i link wrzuciłem na kanał {CHANNEL_HANDLE}."
-    )
+    else:
+        tekst_lektora = (
+            f"Uwaga, ciekawa okazja! {czysty_tytul}. "
+            f"Szczegóły i link wrzuciłem na kanał Radar Okazji PL."
+        )
+    return wyczysc_do_mowy(tekst_lektora)
 
 
 async def wygeneruj_glos(tekst: str, sciezka_mp3: str) -> None:
