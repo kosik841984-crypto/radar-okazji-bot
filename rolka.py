@@ -12,7 +12,8 @@ import requests
 
 TOKEN = os.environ["BOT_TOKEN"].strip()
 # Najlepiej podać swój prywatny chat_id (np. przez sekret REEL_CHAT_ID), żeby gotowe wideo wpadało do Ciebie, a nie na publiczny kanał
-TARGET_CHAT_ID = os.environ.get("REEL_CHAT_ID", "-1005833104580").strip()
+surowy_chat_id = os.environ.get("REEL_CHAT_ID", "").strip()
+TARGET_CHAT_ID = surowy_chat_id or "-1005833104580"
 CHANNEL_HANDLE = "@radar_okazji_pl"
 RSS_URL = "https://www.pepper.pl/rss/hot"
 VOICE = "pl-PL-MarekNeural"
