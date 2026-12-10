@@ -1,4 +1,5 @@
 import os
+from urllib.parse import quote
 import feedparser
 import requests
 
@@ -28,12 +29,29 @@ for entry in feed.entries[:3]:
         f"👉 <a href='{link}'>Zobacz okazję tutaj</a>"
     )
 
+    share_url = (
+        f"https://t.me/share/url?url={quote(link, safe='')}"
+        f"&text={quote(f'🔥 {tytul}', safe='')}"
+    )
+
+    reply_markup = {
+        "inline_keyboard": [
+            [
+                {
+                    "text": "📤 Wyślij znajomemu",
+                    "url": share_url,
+                }
+            ]
+        ]
+    }
+
     resp = requests.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         json={
             "chat_id": CHAT_ID,
             "text": wiadomosc,
             "parse_mode": "HTML",
+            "reply_markup": reply_markup,
         },
         timeout=15,
     )
