@@ -29,3 +29,29 @@ jobs:
               raise SystemExit('Unexpected bot identity')
           print('Telegram authentication successful')
           PY
+      - name: Verify private test message round trip
+        env:
+          BOT_TOKEN: ${{ secrets.KRIS_AI_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          token = os.environ['BOT_TOKEN']
+          def api(method, payload):
+              try:
+                  req = urllib.request.Request('https://api.telegram.org/bot' + token + '/' + method, data=json.dumps(payload).encode(), headers={'Content-Type':'application/json'})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      data = json.load(response)
+                  if not data.get('ok'):
+                      raise ValueError()
+                  return data['result']
+              except Exception:
+                  raise SystemExit('Telegram request failed') from None
+          updates = api('getUpdates', {'timeout': 0, 'limit': 100, 'allowed_updates': ['message']})
+          matches = [u['message'] for u in updates if u.get('message', {}).get('chat', {}).get('type') == 'private' and u['message'].get('text') == 'Test KRIS AI']
+          if not matches:
+              raise SystemExit('No matching private test message')
+          if len({m['chat']['id'] for m in matches}) != 1:
+              raise SystemExit('Ambiguous test sender')
+          api('sendMessage', {'chat_id': matches[-1]['chat']['id'], 'text': 'KRIS AI: test odbierania i wysylania wiadomosci zakonczony pomyslnie.'})
+          print('Private test round trip successful')
+          PY
