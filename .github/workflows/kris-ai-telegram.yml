@@ -1,0 +1,27 @@
+name: KRIS AI Telegram test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify bot identity
+        env:
+          BOT_TOKEN: ${{ secrets.KRIS_AI_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          token = os.environ.get('BOT_TOKEN')
+          if not token:
+              raise SystemExit('Missing secret')
+          try:
+              with urllib.request.urlopen('https://api.telegram.org/bot' + token + '/getMe', timeout=15) as response:
+                  data = json.load(response)
+          except Exception:
+              raise SystemExit('Telegram connection failed') from None
+          if not data.get('ok') or data.get('result', {}).get('username', '').lower() != 'kris841984_ai_bot':
+              raise SystemExit('Unexpected bot identity')
+          print('Telegram authentication successful')
+          PY
