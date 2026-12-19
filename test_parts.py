@@ -4,6 +4,16 @@ import bot
 
 PC='Gaming PC Ryzen 5 5600 RTX 3060 12GB 32 GB DDR4 1TB SSD B550'
 class Sell(unittest.TestCase):
+    def test_no_cn(self):
+        for text in ['AliExpress', 'Wysyłka z Chin', 'Versand aus China', 'Hong Kong', '中国', 'CN', 'Temu', 'https://x.cn/', 'Alibaba']:
+            self.assertTrue(parts.excluded(text),text)
+        self.assertFalse(parts.excluded('Allegro 3 dni temu', 'Amazon Japonia'))
+        self.assertFalse(any('aliexpress' in p for h,p in bot.FEEDS))
+        with self.assertRaises(ValueError):
+            parts.imported(dict(url='https://allegro.pl/test',title=PC,price=600,currency='PLN',rate=1,origin='China'))
+    def test_block_indirect(self):
+        for tag in ['<merchant name="AliExpress"/>','<description>Ships from China</description>','<link>https://x.org/%61liexpress.com</link>']:
+            self.assertTrue(parts.blocked_item(bot.ET.fromstring('<item><title>RTX 3060</title>'+tag+'</item>')))
     def test_components(self):
         self.assertEqual(parts.parts(PC),{'3060':740,'5600':210,'DDR4 32GB':448,'SSD 1TB':110,'b550':140})
         for bad in ['Uszkodzony '+PC, PC+' RTX 5070',PC.replace('12GB','8GB'),'Laptop '+PC]:
@@ -15,7 +25,7 @@ class Sell(unittest.TestCase):
     def test_import(self):
         row=dict(url='https://syndykaukcje.pl/ogloszenia/test/',title=PC,price=600,currency='PLN',rate=1)
         with self.assertRaises(ValueError):parts.imported(row)
-        for host in ['www.olx.pl','allegro.pl','www.kleinanzeigen.de','aliexpress.com','auctions.yahoo.co.jp']:
+        for host in ['www.olx.pl','allegro.pl','www.kleinanzeigen.de','auctions.yahoo.co.jp']:
             row['url']='https://'+host+'/example'
             self.assertIn('wynik',parts.imported(row))
         row['price']=5001

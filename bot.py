@@ -75,7 +75,7 @@ FEEDS=[(h,v[1]) for h,v in SOURCES.items()]+[
     ('chollometro.com','/rss/categorias/tarjetas-graficas')]
 
 FEEDS += [('mydealz.de','/rss/gruppe/'+x) for x in ('desktop-pc','gaming-pc')]
-FEEDS += [('ozbargain.com.au','/deals/'+x+'/feed') for x in ('aliexpress.com','amazon.co.jp')]
+FEEDS += [('ozbargain.com.au','/deals/'+x+'/feed') for x in ('amazon.co.jp',)]
 
 def read(source):
     host,path=source
@@ -91,6 +91,7 @@ def read(source):
         return []
 
 def candidate(host,item,rates,now):
+    if parts.blocked_item(item):return
     title=item.findtext('title') or ''
     values=parts.parts(title)
     if not values and re.search(r'gaming[ -]?pc|komputer|desktop|mini[ -]?pc|\bpc\b|portable|barebone|notebook',title,re.I):return
@@ -167,6 +168,7 @@ def run(live=False):
                 rows=list(reader(get))
                 print(reader.__name__,len(rows))
                 for label,title,link,stamp in rows:
+                    if parts.excluded(title,link):continue
                     if re.search(r'laptop|notebook|タブレット|ノート|モニター|wierzytelno|nieruchomo',title,re.I):continue
                     if 0<=now-stamp<86400 and re.search(r'komputer|serwer|karty graficzne|RTX|Ryzen|DDR[45]|NVMe',title,re.I) and re.search(r'komputer|serwer|graficzne|特価|セール|中古',title,re.I):
                         leads.append((label,link))
@@ -177,8 +179,12 @@ def run(live=False):
     offers=[]
     pcs={}
     merchants={}
+    blocked=0
     for host,item in items:
         if isinstance(item,ET.Element):
+            if parts.blocked_item(item):
+                blocked+=1
+                continue
             shop=item.get('radar') or parts.brand(item)
             if shop:merchants[shop]=merchants.get(shop,0)+1
         try:c=candidate(host,item,rates,now)
@@ -202,7 +208,7 @@ def run(live=False):
         for d in list(series):
             if day-int(d)>21:del series[d]
     print('items',len(items),'currencies',len(rates),'series',len(hist),'qualified',len(offers))
-    print('merchants',merchants,'PC scenarios',len(pcs),'signals',len(leads))
+    print('excluded',blocked,'merchants',merchants,'PC scenarios',len(pcs),'signals',len(leads))
     data['last_pc']=[{'url':k,'scenario_pln':v} for k,v in sorted(pcs.items(),key=lambda z:-z[1])[:10]]
     if not live:
         print('scenario results',list(pcs.values())[:6],leads[:2])

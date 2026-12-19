@@ -10,3 +10,5 @@ python parts.py /ścieżka/poza/repo/oferty.json
 Przykład syntetyczny (podstaw rzeczywiste wartości i adres bez parametrów sesji):
 [{"url":"https://www.olx.pl/example","title":"Komputer Ryzen 5 5600 RTX 3060 12GB 32 GB DDR4 1TB SSD B550","price":600,"currency":"PLN","rate":1,"costs":{"premium":0,"freight":25,"import_pln":0,"other":0,"tax":0}}]
 price w walucie aukcji, rate w PLN na jednostkę, premium jako ułamek. freight, import_pln, other i tax w złotych. Jeśli nie znasz podatku, pomiń tax. W aukcjach podaj opłaty jawnie. Import nie wysyła nic na Telegram.
+
+Wyłączono kanał AliExpress i import CNY. Filtr pomija rozpoznane chińskie platformy i wysyłkę z Chin lub Hongkongu również w kanałach pośrednich. Brak danych o kraju wymaga sprawdzenia przed zakupem.

@@ -12,11 +12,33 @@ GPU={'3060':740,'3060ti':790,'3070':880,'3080':1200,'3090':2400,
 CPU={'5600':210,'5600x':240,'5700x3d':730,'5800x3d':930,'7600':430,'7500f':370,
      '8700f':390,'7800x3d':940,'9800x3d':1290,'12400f':240,'13400f':350,'14400f':430}
 REGIONS={'PLN':(25,0,0),'EUR':(115,.03,0),'GBP':(190,.04,.30),
-         'USD':(280,.04,.30),'AUD':(400,.04,.30),'JPY':(340,.05,.30),'CNY':(300,.05,.30)}
+         'USD':(280,.04,.30),'AUD':(400,.04,.30),'JPY':(340,.05,.30)}
 MARKETS={'olx.pl':'OLX','allegro.pl':'Allegro','allegrolokalnie.pl':'Allegro Lokalnie',
-         'kleinanzeigen.de':'Kleinanzeigen','aliexpress.com':'AliExpress',
+         'kleinanzeigen.de':'Kleinanzeigen',
          'amazon.co.jp':'Amazon JP','auctions.yahoo.co.jp':'Yahoo JP',
          'syndykaukcje.pl':'Syndyk','troostwijkauctions.com':'Troostwijk'}
+
+import html
+import unicodedata
+from urllib.parse import unquote
+
+BLOCKED=re.compile(
+    r'ali[\s.-]*express|alibaba|taobao|tmall|banggood|geekbuying|dhgate|'
+    r'lightinthebox|pinduoduo|made-in-china|joybuy|jd\.com|1688\.com|'
+    r'\b(?:temu\.com|shein|cny|rmb|cn|chine|china|chiny|chin|chinach|'
+    r'chinski\w*|chines\w*|chino\w*|chinois\w*|hong[\s-]*kong\w*|shenzhen|guangzhou)\b|'
+    r'\.cn\b|中国|中國|香港|淘宝|京东|全球速卖通|🇨🇳|(?:^|[\[/@])temu\b',re.I)
+
+def excluded(*fields):
+    for field in fields:
+        text=unicodedata.normalize('NFKD',html.unescape(unquote(str(field)))).casefold()
+        text=''.join(c for c in text if not unicodedata.combining(c))
+        if BLOCKED.search(text) or re.search(r'\b(?:via|shop|from|na) temu\b',text):
+            return True
+    return False
+
+def blocked_item(item):
+    return any(excluded(node.text or '',*node.attrib.values()) for node in item.iter())
 
 def brand(item):
     tag=item.find('{*}merchant')
@@ -80,6 +102,7 @@ def report(x):
             f"\nPrzy sprzedaży 20% taniej {x['downside']:+.0f} zł. Cennik szacunkowy. Sprawdź stan, dostępność, transport i opłaty.")
 
 def imported(row):
+    if excluded(*row.values()):raise ValueError('Wykluczony rynek')
     u=urlsplit(row['url'])
     if u.scheme!='https' or u.netloc.removeprefix('www.') not in MARKETS:raise ValueError('Źródło')
     opts=row.get('costs',{})
