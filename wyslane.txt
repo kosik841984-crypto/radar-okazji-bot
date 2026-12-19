@@ -3,6 +3,9 @@
     "dealabs.com RTX 3060 12 GB": {
       "20801": 2028.68
     },
+    "hotukdeals.com NVMe 1 TB": {
+      "20806": 663.01
+    },
     "mydealz.de DDR4 32 GB": {
       "20792": 906.21
     },
