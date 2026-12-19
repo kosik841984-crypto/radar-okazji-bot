@@ -4,6 +4,7 @@ import json
 import os
 import re
 import statistics
+import parts
 import urllib.parse as url
 import urllib.request as web
 import xml.etree.ElementTree as ET
@@ -73,12 +74,17 @@ FEEDS=[(h,v[1]) for h,v in SOURCES.items()]+[
     ('dealabs.com','/rss/groupe/cartes-graphiques'),('hotukdeals.com','/rss/tag/graphics-card'),
     ('chollometro.com','/rss/categorias/tarjetas-graficas')]
 
+FEEDS += [('mydealz.de','/rss/gruppe/'+x) for x in ('desktop-pc','gaming-pc')]
+FEEDS += [('ozbargain.com.au','/deals/'+x+'/feed') for x in ('aliexpress.com','amazon.co.jp')]
+
 def read(source):
     host,path=source
     try:
         feed=ET.fromstring(get("https://"+('' if host=='slickdeals.net' else 'www.')+host+path))
         items=feed.findall('.//item')
         print(host,path,len(items))
+        for i in items:
+            if path.startswith('/deals/') and path.count('/')==3:i.set('radar',path.split('/')[2])
         return [(host,i) for i in items]
     except Exception as exc:
         print(host,path,type(exc).__name__)
@@ -86,7 +92,9 @@ def read(source):
 
 def candidate(host,item,rates,now):
     title=item.findtext('title') or ''
-    hit=match(title)
+    values=parts.parts(title)
+    if not values and re.search(r'gaming[ -]?pc|komputer|desktop|mini[ -]?pc|\bpc\b|portable|barebone|notebook',title,re.I):return
+    hit=("PC",5000) if values else match(title)
     if not hit:return
     name,limit=hit
     link=(item.findtext('link') or '').strip()
@@ -103,11 +111,17 @@ def candidate(host,item,rates,now):
     amount=price(raw,cur)
     if not amount or not re.fullmatch(r"[0-9., €$£zł\xa0]+",raw):return
     pln=amount*rates[cur]
+    shop=item.get('radar') or parts.brand(item)
+    label=host+(' / '+shop if shop else '')
+    if values:
+        if now-stamp>7*86400 or pln<300:return
+        x=parts.estimate(values,amount,cur,rates[cur])
+        return dict(stamp=stamp,name='PC '+next(iter(values)),source=label,link=link,calc=x,total=x['landed'],limit=x['gross'])
     if not limit*.30<=pln<=limit*4:return
     # Screening allowances only. Excludes unknown customs charges.
     total=round(pln*dict(PLN=1,EUR=1.03,GBP=1.28,USD=1.28,AUD=1.28)[cur]+
                 dict(PLN=20,EUR=60,GBP=110,USD=150,AUD=200)[cur]+35,2)
-    return dict(stamp=stamp,name=name,link=link,source=host,raw=raw,pln=round(pln,2),limit=limit,total=total)
+    return dict(stamp=stamp,name=name,link=link,source=label,raw=raw,pln=round(pln,2),limit=limit,total=total)
 
 def trend(samples,today):
     old=[v for d,v in samples.items() if 7<=today-int(d)<21]
@@ -146,14 +160,37 @@ def run(live=False):
     except Exception:pass
     with ThreadPoolExecutor(4) as pool:
         items=sum(pool.map(read,FEEDS),[])
+    leads=[]
+    if items and isinstance(items[0][1],ET.Element):
+        for reader in (parts.scan,parts.japan):
+            try:
+                rows=list(reader(get))
+                print(reader.__name__,len(rows))
+                for label,title,link,stamp in rows:
+                    if re.search(r'laptop|notebook|タブレット|ノート|モニター|wierzytelno|nieruchomo',title,re.I):continue
+                    if 0<=now-stamp<86400 and re.search(r'komputer|serwer|karty graficzne|RTX|Ryzen|DDR[45]|NVMe',title,re.I) and re.search(r'komputer|serwer|graficzne|特価|セール|中古',title,re.I):
+                        leads.append((label,link))
+            except Exception as exc:print(reader.__name__,type(exc).__name__)
     if not items:raise SystemExit('No feeds')
     hist=data['history']
     sent=data['sent']={k:t for k,t in data['sent'].items() if now-t<30*86400}
     offers=[]
+    pcs={}
+    merchants={}
     for host,item in items:
+        if isinstance(item,ET.Element):
+            shop=item.get('radar') or parts.brand(item)
+            if shop:merchants[shop]=merchants.get(shop,0)+1
         try:c=candidate(host,item,rates,now)
         except (ValueError,TypeError,KeyError,OverflowError):continue
         if not c:continue
+        if 'calc' in c:
+            x=c['calc']
+            pcs[c['link']]=round(x['profit'])
+            if (now-c['stamp']<=86400 and x['landed']<=5000 and x['profit']>=150 and x['profit']>=.20*x['cost']
+                and (x['landed']<=1000 or x['downside']>0) and c['link'] not in sent and now-sent.get(c['name'],0)>86400):
+                offers.append((c,None))
+            continue
         series=hist.setdefault(c['source']+' '+c['name'],{})
         key=str(int(c['stamp']//86400))
         series[key]=min(series.get(key,float('inf')),c['pln'])
@@ -165,13 +202,23 @@ def run(live=False):
         for d in list(series):
             if day-int(d)>21:del series[d]
     print('items',len(items),'currencies',len(rates),'series',len(hist),'qualified',len(offers))
-    if not live:return
+    print('merchants',merchants,'PC scenarios',len(pcs),'signals',len(leads))
+    data['last_pc']=[{'url':k,'scenario_pln':v} for k,v in sorted(pcs.items(),key=lambda z:-z[1])[:10]]
+    if not live:
+        print('scenario results',list(pcs.values())[:6],leads[:2])
+        return
     if not data['launch'] and len(rates)>1 and hist:
         send('🔎 KRIS MARKET RADAR • Start monitoringu podzespołów PC. Zamiast ogólnych promocji pojawią się tu wybrane oferty do sprawdzenia. Ceny z buforem są szacunkowe.')
         data['launch']=True
+    if not offers:
+        for label,link in leads:
+            if link not in sent and now-sent.get(label,0)>86400:
+                offers.append((dict(name=label,link=link,total=1,limit=1,notice=True),None))
     if data['launch'] and offers and sum(t//86400==day and k.startswith('https://') for k,t in sent.items())<3:
         c,delta=min(offers,key=lambda x:x[0]['total']/x[0]['limit']-(.08 if (x[1] or 0)>=10 else 0))
-        send(message(c,delta))
+        if 'calc' in c:send(parts.report(c['calc'])+'\n'+c['source']+'\n'+c['link'])
+        elif c.get('notice'):send('🔎 '+c['name']+' • trop sprzętowy do weryfikacji. Brak pełnego kosztu i potwierdzenia dostępności. Bez wyceny zysku.\n'+c['link'])
+        else:send(message(c,delta))
         sent[c['link']]=sent[c['name']]=now
     out=json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\n'
     if raw!=out.strip():STATE.write_text(out,encoding='utf-8')
