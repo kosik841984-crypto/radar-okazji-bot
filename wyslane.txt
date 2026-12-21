@@ -1,7 +1,7 @@
 {
   "history": {
     "dealabs.com RTX 3060 12 GB": {
-      "20801": 2028.68
+      "20801": 2020.47
     },
     "hotukdeals.com NVMe 1 TB": {
       "20806": 663.01
@@ -10,19 +10,19 @@
       "20792": 906.21
     },
     "mydealz.de NVMe 1 TB": {
-      "20790": 487.61,
-      "20792": 835.99,
-      "20798": 546.94
+      "20790": 485.64,
+      "20792": 832.61,
+      "20798": 544.72
     },
     "mydealz.de NVMe 2 TB": {
-      "20796": 1547.51
+      "20796": 1541.25
     },
     "mydealz.de RTX 3090 24 GB": {
-      "20793": 7185.91
+      "20793": 7156.82
     },
     "mydealz.de Ryzen 5800X3D": {
-      "20787": 1267.39,
-      "20796": 1262.9
+      "20787": 1262.27,
+      "20796": 1257.79
     },
     "pepper.pl / Allegro Ryzen 5800X3D": {
       "20797": 1436.4
@@ -39,35 +39,35 @@
   },
   "last_pc": [
     {
-      "scenario_pln": -3930,
+      "scenario_pln": -3909,
       "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
     },
     {
-      "scenario_pln": -3930,
+      "scenario_pln": -3909,
       "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
     },
     {
-      "scenario_pln": -7664,
+      "scenario_pln": -7624,
       "url": "https://www.mydealz.de/deals/express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656"
     },
     {
-      "scenario_pln": -7664,
+      "scenario_pln": -7624,
       "url": "https://www.mydealz.de/deals/express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656"
     },
     {
-      "scenario_pln": -8024,
+      "scenario_pln": -7979,
       "url": "https://www.mydealz.de/deals/csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604"
     },
     {
-      "scenario_pln": -8024,
+      "scenario_pln": -7979,
       "url": "https://www.mydealz.de/deals/csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604"
     },
     {
-      "scenario_pln": -9619,
+      "scenario_pln": -9570,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
     },
     {
-      "scenario_pln": -11573,
+      "scenario_pln": -11510,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011"
     }
   ],
