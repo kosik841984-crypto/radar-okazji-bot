@@ -47,22 +47,6 @@
       "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
     },
     {
-      "scenario_pln": -7624,
-      "url": "https://www.mydealz.de/deals/express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656"
-    },
-    {
-      "scenario_pln": -7624,
-      "url": "https://www.mydealz.de/deals/express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=express-gaming-pc-deal-rtx-5070-r7-7800x3d-32gb-1tb-2895656"
-    },
-    {
-      "scenario_pln": -7979,
-      "url": "https://www.mydealz.de/deals/csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604"
-    },
-    {
-      "scenario_pln": -7979,
-      "url": "https://www.mydealz.de/deals/csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=csl-computer-gaming-pc-sprint-5877-ryzen-7-7800x3d-rx-9070-xt-16gb-32gb-ddr5-b650e-1tb-ssd-100eur-gutschein-fur-2399eur-2895604"
-    },
-    {
       "scenario_pln": -9570,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
     },
