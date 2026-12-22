@@ -38,19 +38,19 @@
   },
   "last_pc": [
     {
-      "scenario_pln": -3909,
+      "scenario_pln": -3912,
       "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
     },
     {
-      "scenario_pln": -3909,
+      "scenario_pln": -3912,
       "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
     },
     {
-      "scenario_pln": -9570,
+      "scenario_pln": -9577,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
     },
     {
-      "scenario_pln": -11510,
+      "scenario_pln": -11519,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011"
     }
   ],
