@@ -21,7 +21,6 @@
       "20793": 7156.82
     },
     "mydealz.de Ryzen 5800X3D": {
-      "20787": 1262.27,
       "20796": 1257.79
     },
     "pepper.pl / Allegro Ryzen 5800X3D": {
