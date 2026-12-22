@@ -26,8 +26,12 @@
     "pepper.pl / Allegro Ryzen 5800X3D": {
       "20797": 1436.4
     },
+    "pepper.pl DDR4 16 GB": {
+      "20809": 571.97
+    },
     "pepper.pl DDR5 16 GB": {
-      "20803": 999.0
+      "20803": 999.0,
+      "20809": 999.0
     },
     "pepper.pl RTX 3060 12 GB": {
       "20804": 1699.0
@@ -48,10 +52,6 @@
     {
       "scenario_pln": -9577,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
-    },
-    {
-      "scenario_pln": -11519,
-      "url": "https://www.mydealz.de/deals/captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-pc-r89-085-ryzen-7-9800x3d-64gb2tb-ssd-rtx-5080-win11-2896011"
     }
   ],
   "launch": true,
