@@ -42,21 +42,14 @@
   },
   "last_pc": [
     {
-      "scenario_pln": -3921,
-      "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-grafikkarten&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
-    },
-    {
-      "scenario_pln": -3921,
-      "url": "https://www.mydealz.de/deals/gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=gaming-pc-ryzen-8700f-rtx-5060-8gb-16gb-ddr5-ram-1tb-ssd-a620m-wlan-500w-bronze-win11-27-fhd-ips-monitor-5-cashback-2896723"
-    },
-    {
       "scenario_pln": -9597,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
     }
   ],
   "launch": true,
   "sent": {
-    "Akiba JP": 1797697993,
+    "Akiba JP": 1798064410,
+    "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167068.html": 1798064410,
     "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2166182.html": 1797697993
   }
 }
