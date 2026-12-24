@@ -7,7 +7,8 @@
       "20806": 663.01
     },
     "mydealz.de DDR4 32 GB": {
-      "20792": 906.21
+      "20792": 906.21,
+      "20811": 1154.04
     },
     "mydealz.de NVMe 1 TB": {
       "20790": 485.64,
@@ -22,6 +23,9 @@
     },
     "mydealz.de Ryzen 5800X3D": {
       "20796": 1257.79
+    },
+    "ozbargain.com.au NVMe 2 TB": {
+      "20811": 887.41
     },
     "pepper.pl / Allegro Ryzen 5800X3D": {
       "20797": 1436.4
@@ -41,6 +45,10 @@
     }
   },
   "last_pc": [
+    {
+      "scenario_pln": -7683,
+      "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
+    },
     {
       "scenario_pln": -9597,
       "url": "https://www.mydealz.de/deals/captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278?utm_source=rss&utm_medium=rss&utm_campaign=group-gaming-pc&utm_content=captiva-highend-gaming-r99-687-1000-gb-32-gb-amd-ryzen-7-9800x3d-radeon-rx-9070-xt-2897278"
