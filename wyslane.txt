@@ -48,10 +48,6 @@
     {
       "scenario_pln": -7683,
       "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
-    },
-    {
-      "scenario_pln": -11046,
-      "url": "https://slickdeals.net/f/20579211-ibuypower-rdy-element-9-pro-9070-xt-32gb-ddr5-7800x3d-2tb-ssd-free-msi-monitor-asus-keyboard-mouse-headset-mousepad?utm_source=rss&utm_content=fp&utm_medium=RSS2"
     }
   ],
   "launch": true,
