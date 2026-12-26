@@ -45,6 +45,10 @@
   },
   "last_pc": [
     {
+      "scenario_pln": -6846,
+      "url": "https://www.ozbargain.com.au/node/990616"
+    },
+    {
       "scenario_pln": -7683,
       "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
     }
