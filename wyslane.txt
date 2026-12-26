@@ -51,8 +51,9 @@
   ],
   "launch": true,
   "sent": {
-    "Akiba JP": 1798064410,
+    "Akiba JP": 1798246046,
     "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167068.html": 1798064410,
-    "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2166182.html": 1797697993
+    "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2166182.html": 1797697993,
+    "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2168207.html": 1798246046
   }
 }
