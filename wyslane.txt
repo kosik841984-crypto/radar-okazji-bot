@@ -15,9 +15,7 @@
     "mydealz.de NVMe 2 TB": {
       "20796": 1541.25
     },
-    "mydealz.de RTX 3090 24 GB": {
-      "20793": 7156.82
-    },
+    "mydealz.de RTX 3090 24 GB": {},
     "mydealz.de Ryzen 5800X3D": {
       "20796": 1257.79
     },
@@ -50,7 +48,8 @@
   ],
   "launch": true,
   "sent": {
-    "Akiba JP": 1798246046,
+    "Akiba JP": 1798426763,
+    "https://akiba-pc.watch.impress.co.jp/docs/news/news/2168425.html": 1798426763,
     "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167068.html": 1798064410,
     "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2166182.html": 1797697993,
     "https://akiba-pc.watch.impress.co.jp/docs/usedpc_hotline/2168207.html": 1798246046
