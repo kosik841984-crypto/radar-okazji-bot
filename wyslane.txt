@@ -7,17 +7,17 @@
       "20806": 663.01
     },
     "mydealz.de DDR4 32 GB": {
-      "20811": 1154.04
+      "20811": 1150.74
     },
     "mydealz.de NVMe 1 TB": {
-      "20798": 544.72
+      "20798": 544.37
     },
     "mydealz.de NVMe 2 TB": {
-      "20796": 1541.25
+      "20796": 1540.24
     },
     "mydealz.de RTX 3090 24 GB": {},
     "mydealz.de Ryzen 5800X3D": {
-      "20796": 1257.79
+      "20796": 1256.97
     },
     "ozbargain.com.au NVMe 2 TB": {
       "20811": 887.41,
@@ -33,6 +33,9 @@
       "20803": 999.0,
       "20809": 999.0
     },
+    "pepper.pl NVMe 1 TB": {
+      "20815": 579.0
+    },
     "pepper.pl RTX 3060 12 GB": {
       "20804": 1699.0
     },
@@ -42,7 +45,7 @@
   },
   "last_pc": [
     {
-      "scenario_pln": -7683,
+      "scenario_pln": -7657,
       "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
     }
   ],
