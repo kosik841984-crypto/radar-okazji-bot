@@ -45,7 +45,7 @@
   },
   "last_pc": [
     {
-      "scenario_pln": -7695,
+      "scenario_pln": -7698,
       "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
     }
   ],
