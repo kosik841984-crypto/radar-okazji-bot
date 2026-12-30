@@ -1,10 +1,16 @@
 {
   "history": {
+    "dealabs.com DDR4 16 GB": {
+      "20817": 244.29
+    },
     "dealabs.com RTX 3060 12 GB": {
       "20801": 2020.47
     },
     "hotukdeals.com NVMe 1 TB": {
       "20806": 663.01
+    },
+    "mydealz.de DDR4 16 GB": {
+      "20817": 439.24
     },
     "mydealz.de DDR4 32 GB": {
       "20811": 1150.74
@@ -43,12 +49,7 @@
       "20797": 1436.4
     }
   },
-  "last_pc": [
-    {
-      "scenario_pln": -7698,
-      "url": "https://www.hotukdeals.com/deals/cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771?utm_source=rss&utm_medium=rss&utm_campaign=group-graphics-card&utm_content=cyberpower-amd-ryzen-5-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-gaming-desktop-pc-5072771"
-    }
-  ],
+  "last_pc": [],
   "launch": true,
   "sent": {
     "Akiba JP": 1798516088,
