@@ -18,13 +18,9 @@
     "mydealz.de NVMe 1 TB": {
       "20798": 544.37
     },
-    "mydealz.de NVMe 2 TB": {
-      "20796": 1540.24
-    },
+    "mydealz.de NVMe 2 TB": {},
     "mydealz.de RTX 3090 24 GB": {},
-    "mydealz.de Ryzen 5800X3D": {
-      "20796": 1256.97
-    },
+    "mydealz.de Ryzen 5800X3D": {},
     "ozbargain.com.au NVMe 2 TB": {
       "20811": 887.41,
       "20814": 1160.78
