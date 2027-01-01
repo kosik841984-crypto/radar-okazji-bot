@@ -1,5 +1,8 @@
 {
   "history": {
+    "chollometro.com DDR4 64 GB": {
+      "20819": 1268.52
+    },
     "dealabs.com DDR4 16 GB": {
       "20817": 244.29
     },
@@ -30,9 +33,7 @@
       "20811": 887.41,
       "20814": 1160.78
     },
-    "pepper.pl / Allegro Ryzen 5800X3D": {
-      "20797": 1436.4
-    },
+    "pepper.pl / Allegro Ryzen 5800X3D": {},
     "pepper.pl DDR4 16 GB": {
       "20809": 571.97
     },
@@ -46,9 +47,7 @@
     "pepper.pl RTX 3060 12 GB": {
       "20804": 1699.0
     },
-    "pepper.pl Ryzen 5800X3D": {
-      "20797": 1436.4
-    }
+    "pepper.pl Ryzen 5800X3D": {}
   },
   "last_pc": [],
   "launch": true,
