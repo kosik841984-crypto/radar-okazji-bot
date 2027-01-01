@@ -3,6 +3,9 @@
     "chollometro.com DDR4 64 GB": {
       "20819": 1268.52
     },
+    "chollometro.com RTX 3060 12 GB": {
+      "20819": 2175.8
+    },
     "dealabs.com DDR4 16 GB": {
       "20817": 244.29
     },
@@ -25,7 +28,8 @@
       "20798": 544.37
     },
     "mydealz.de NVMe 2 TB": {
-      "20818": 1163.37
+      "20818": 1163.37,
+      "20819": 967.54
     },
     "mydealz.de RTX 3090 24 GB": {},
     "mydealz.de Ryzen 5800X3D": {},
